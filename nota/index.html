@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti mi amor ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #0b0b2d, #1a1a40);
+    color: white;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card {
+    max-width: 360px;
+    background: rgba(255,255,255,0.12);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.25);
+    text-align: center;
+    z-index: 2;
+}
+
+h1 {
+    color: #ffd700;
+}
+
+.text {
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 80px;
+}
+
+.word {
+    display: inline-block;
+    margin-right: 6px;
+    transform: translateY(30px);
+    opacity: 0;
+    animation: enter 0.6s forwards;
+}
+
+@keyframes enter {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.final {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #ffb6c1;
+    font-weight: bold;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Corazones */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Botón inicio */
+#startBtn {
+    padding: 15px 20px;
+    border: none;
+    border-radius: 30px;
+    background: #ffd700;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Significado De Saturno 💫</h1>
+
+    <!-- BOTÓN INICIAL -->
+    <button id="startBtn" onclick="startLove()">
+        ❤️Toca aquí mi amor❤️
+    </button>
+
+    <!-- TEXTO -->
+    <div class="text" id="text1" style="display:none;"></div>
+    <div class="text" id="text2" style="display:none;"></div>
+
+    <!-- MENSAJE FINAL -->
+    <div class="final" id="finalText" style="display:none;">
+        Te amo mi amor Raúl ❤️
+    </div>
+</div>
+
+<!-- 🎵 Música -->
+<audio id="music" loop>
+    <source src="./Por Verte Feliz.mp4" type="audio/mpeg">
+</audio>
+
+<script>
+const t1 = "Saturno representa el amor que no es rápido ni pasajero. Es el amor que aprende, que espera y que se mantiene firme a pesar del tiempo y las dificultades.";
+const t2 = "Amarte es elegirte todos los días, incluso cuando no es fácil. Como Saturno, nuestro amor es paciente, fuerte y eterno.";
+
+function startLove() {
+    document.getElementById("startBtn").style.display = "none";
+
+    // Música
+    const music = document.getElementById("music");
+    music.volume = 0.45;
+    music.play();
+
+    // Mostrar textos
+    document.getElementById("text1").style.display = "block";
+    document.getElementById("text2").style.display = "block";
+
+    showText(t1, document.getElementById("text1"), 0.3);
+    showText(t2, document.getElementById("text2"), 4);
+
+    // Mensaje final
+    setTimeout(() => {
+        document.getElementById("finalText").style.display = "block";
+    }, 9000);
+}
+
+function showText(text, element, delayStart) {
+    const words = text.split(" ");
+    words.forEach((word, i) => {
+        const span = document.createElement("span");
+        span.className = "word";
+        span.textContent = word;
+        span.style.animationDelay = (delayStart + i * 0.2) + "s";
+        element.appendChild(span);
+    });
+}
+
+// Corazones
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+}
+setInterval(createHeart, 600);
+</script>
+
+</body>
+</html>
